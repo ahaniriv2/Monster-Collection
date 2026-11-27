@@ -23,9 +23,11 @@ export default function App(){
  function open(id:string,e?:ScanEvidence){setDetail(id);setEvidence(e);}
  const rows=useMemo(()=>{if(!data)return [];const {flavors,variants,cans,preferences}=data;const owned=new Set(cans.map(c=>c.variantId));let rows=variants.map(v=>({variant:v,flavor:flavors.find(f=>f.id===v.flavorId)!,cans:cans.filter(c=>c.variantId===v.id),pref:preferences.find(p=>p.flavorId===v.flavorId)})).filter(r=>r.flavor);
  if(tab==='collection')rows=rows.filter(r=>owned.has(r.variant.id));
- if(tab==='favorites')rows=rows.filter(r=>favoriteTab==='favorite'?r.pref?.favorite:favoriteTab==='wish'?r.pref?.wish:!!r.pref?.rating).filter((r,i,a)=>a.findIndex(x=>x.flavor.id===r.flavor.id)===i);
+ if(tab==='favorites')rows=rows.filter(r=>favoriteTab==='favorite'?r.pref?.favorite:favoriteTab==='wish'?r.pref?.wish:!!r.pref?.rating);
  rows=rows.filter(r=>(series==='Все'||r.flavor.series===series)&&(!query||`${r.flavor.name} ${r.flavor.aliases.join(' ')} ${r.variant.design}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()))&&(region==='all'||r.variant.region===region)&&(volume==='all'||String(r.variant.volume)===volume));
  if(status==='owned')rows=rows.filter(r=>r.cans.length);if(status==='missing')rows=rows.filter(r=>!r.cans.length);if(status==='favorite')rows=rows.filter(r=>r.pref?.favorite);if(status==='wish')rows=rows.filter(r=>r.pref?.wish);
+ // Select a flavor's representative only after package filters; prefer an owned can.
+ if(tab==='favorites'){rows.sort((a,b)=>Number(b.cans.length>0)-Number(a.cans.length>0)||Number(!!b.variant.image)-Number(!!a.variant.image));rows=rows.filter((r,i,a)=>a.findIndex(x=>x.flavor.id===r.flavor.id)===i);}
  const latest=(r:typeof rows[number])=>r.cans.reduce((max,c)=>Math.max(max,Date.parse(c.addedAt)),0);const price=(r:typeof rows[number])=>{const ps=r.cans.map(c=>c.price).filter((x):x is number=>x!==undefined);return ps.length?Math.min(...ps):Infinity;};
  rows.sort((a,b)=>(tab==='favorites'&&favoriteTab==='rating'||sort==='rating')?(b.pref?.rating||0)-(a.pref?.rating||0):sort==='price'?price(a)-price(b):sort==='series'?a.flavor.series.localeCompare(b.flavor.series)||a.flavor.name.localeCompare(b.flavor.name):sort==='name'?a.flavor.name.localeCompare(b.flavor.name):latest(b)-latest(a)||Number(!!b.variant.image)-Number(!!a.variant.image));return rows;
  },[data,tab,favoriteTab,series,query,region,volume,status,sort]);
