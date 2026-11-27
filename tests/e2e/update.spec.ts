@@ -1,0 +1,12 @@
+import {test,expect} from '@playwright/test';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+test('activates a changed Service Worker and preserves real IndexedDB data',async({page})=>{
+ let release=1;const root=path.resolve('dist');const types:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.png':'image/png','.jpg':'image/jpeg','.gz':'application/gzip'};
+ const server=createServer(async(req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url!,'http://localhost').pathname);const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(root+path.sep))throw Error('Invalid path');let data=await readFile(file);if(pathname==='/sw.js')data=Buffer.concat([data,Buffer.from(`\n// Test release ${release}\n`)]);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data);}catch{res.writeHead(404);res.end();}});
+ await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));const address=server.address() as {port:number};
+ try{await page.goto(`http://127.0.0.1:${address.port}/`);await page.getByRole('navigation').getByRole('button',{name:'Каталог',exact:true}).click();await page.getByLabel('Поиск по названию').fill('Original Green');await page.locator('.card-open').first().click();await page.getByLabel('Цена покупки',{exact:true}).fill('123');await page.getByRole('button',{name:'Добавить в коллекцию',exact:true}).click();await page.getByRole('navigation').getByRole('button',{name:'Коллекция',exact:true}).click();await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));release=2;
+ await page.getByRole('button',{name:'Настройки',exact:true}).click();await page.getByRole('button',{name:'Проверить обновления',exact:true}).click();await expect(page.getByRole('button',{name:'Установить доступное обновление',exact:true})).toBeVisible({timeout:20000});await page.getByRole('button',{name:'Установить доступное обновление',exact:true}).click();await expect(page.getByRole('dialog')).not.toBeVisible();await expect(page.locator('.can-card')).toHaveCount(1);await expect(page.locator('.card-copy')).toContainText('123 ₽');
+ }finally{server.closeAllConnections();await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
+});

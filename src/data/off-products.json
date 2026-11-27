@@ -1,0 +1,228 @@
+[
+  {
+    "code": "0070847811169",
+    "product": {
+      "brands": "Monster",
+      "code": "0070847811169",
+      "countries_tags": [
+        "en:france",
+        "en:united-states"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/007/084/781/1169/front_en.92.400.jpg",
+      "product_name": "Monster Energy",
+      "quantity": "16 oz"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060751211044",
+    "product": {
+      "brands": "Monster, Monster Energy Company",
+      "code": "5060751211044",
+      "countries_tags": [
+        "en:serbia"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/075/121/1044/front_en.3.400.jpg",
+      "product_name": "Monster Energy Ultra",
+      "quantity": "500 ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "9342866000772",
+    "product": {
+      "brands": "Monster",
+      "code": "9342866000772",
+      "countries_tags": [
+        "en:australia",
+        "en:new-zealand"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/934/286/600/0772/front_en.23.400.jpg",
+      "product_name": "Monster Pipeline Punch",
+      "quantity": "500ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060517888510",
+    "product": {
+      "brands": "Monster",
+      "code": "5060517888510",
+      "countries_tags": [
+        "en:germany"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/051/788/8510/front_de.52.400.jpg",
+      "product_name": "Monster Juiced - Mango Loco",
+      "quantity": "500 ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060337508445",
+    "product": {
+      "brands": "Monster",
+      "code": "5060337508445",
+      "countries_tags": [
+        "en:italy",
+        "en:morocco",
+        "en:switzerland"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/033/750/8445/front_it.43.400.jpg",
+      "product_name": "Monster Energy Ultra",
+      "quantity": "500 ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "0070847022909",
+    "product": {
+      "brands": "Monster, Monster",
+      "code": "0070847022909",
+      "countries_tags": [
+        "en:united-states"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/007/084/702/2909/front_en.38.400.jpg",
+      "product_name": "Juice Monster Energy Juice Pipeline Punch",
+      "quantity": "16oz"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5061013941846",
+    "product": {
+      "brands": "Monster",
+      "code": "5061013941846",
+      "countries_tags": [
+        "en:czech-republic"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/101/394/1846/front_cs.3.400.jpg",
+      "quantity": "500 ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060947546493",
+    "product": {
+      "brands": "Monster",
+      "code": "5060947546493",
+      "countries_tags": [
+        "en:germany",
+        "en:switzerland"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/094/754/6493/front_en.3.400.jpg",
+      "product_name": "Monster Juiced Mango Loco",
+      "quantity": "500 ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060639127733",
+    "product": {
+      "brands": "Monster",
+      "code": "5060639127733",
+      "countries_tags": [
+        "en:portugal",
+        "en:spain"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/063/912/7733/front_pt.58.400.jpg",
+      "product_name": "Pacific Punch",
+      "quantity": "500 ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060896626437",
+    "product": {
+      "brands": "Monster",
+      "code": "5060896626437",
+      "countries_tags": [
+        "en:united-states"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/089/662/6437/front_en.3.400.jpg",
+      "product_name": "Monster Energy Ultra Fiesta Mango"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060896626420",
+    "product": {
+      "brands": "Monster",
+      "code": "5060896626420",
+      "countries_tags": [
+        "en:czech-republic"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/089/662/6420/front_cs.3.400.jpg",
+      "product_name": "Ultra paradise",
+      "quantity": "500ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5056784900796",
+    "product": {
+      "brands": "Monster",
+      "code": "5056784900796",
+      "countries_tags": [
+        "en:czech-republic"
+      ],
+      "product_name": "Ultra Peachy Keen Energy Drink"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060639123292",
+    "product": {
+      "brands": "Monster",
+      "code": "5060639123292",
+      "countries_tags": [
+        "en:greece"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/063/912/3292/front_fr.3.400.jpg",
+      "product_name": "Monster punch"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "0070847035800",
+    "product": {
+      "brands": "Monster",
+      "code": "0070847035800",
+      "countries_tags": [
+        "en:united-states"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/007/084/703/5800/front_en.3.400.jpg",
+      "product_name": "MANGO LOCO"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  },
+  {
+    "code": "5060166690007",
+    "product": {
+      "brands": "Monster",
+      "code": "5060166690007",
+      "countries_tags": [
+        "en:france",
+        "en:united-kingdom"
+      ],
+      "image_front_url": "https://images.openfoodfacts.org/images/products/506/016/669/0007/front_en.69.400.jpg",
+      "product_name": "Monster Energy",
+      "quantity": "500 ml"
+    },
+    "status": 1,
+    "status_verbose": "product found"
+  }
+]

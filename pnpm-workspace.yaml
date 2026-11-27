@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  tesseract.js: true
+storeDir: .pnpm-store
+cacheDir: .pnpm-cache

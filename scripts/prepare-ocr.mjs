@@ -1,0 +1,13 @@
+import {mkdir,copyFile,readdir} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+const require=createRequire(import.meta.url);
+const tess=path.dirname(require.resolve('tesseract.js/package.json'));
+const core=path.dirname(createRequire(path.join(tess,'package.json')).resolve('tesseract.js-core/package.json'));
+const data=path.dirname(require.resolve('@tesseract.js-data/eng/package.json'));
+await mkdir('public/ocr',{recursive:true});
+await copyFile(path.join(tess,'dist/worker.min.js'),'public/ocr/worker.min.js');
+await copyFile(path.join(tess,'dist/worker.min.js.LICENSE.txt'),'public/ocr/worker.LICENSE.txt');
+for(const file of await readdir(core)) if(/core-(simd-)?lstm\.(wasm|wasm.js)$/.test(file)) await copyFile(path.join(core,file),path.join('public/ocr',file));
+await copyFile(path.join(data,'4.0.0/eng.traineddata.gz'),'public/ocr/eng.traineddata.gz');
+console.log('OCR: worker, LSTM engines and English language copied locally.');
